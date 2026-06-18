@@ -24,10 +24,12 @@ export function NotificationsPage() {
   const unreadCount = 2;
 
   const handleFilterChange = (newFilter) => {
+    setFilter(newFilter);
 
   };
 
   const handlePageChange = (_, newPage) => {
+    setPage(newPage);
 
   };
 
@@ -48,7 +50,7 @@ export function NotificationsPage() {
         <NotificationFilter value={filter} onChange={handleFilterChange} />
       </Box>
 
-      {true && (
+      {loading && (
         <Box display="flex" justifyContent="center" py={6}>
           <CircularProgress />
         </Box>
@@ -58,14 +60,17 @@ export function NotificationsPage() {
         <Alert severity="error">Failed to load notifications: {error}</Alert>
       )}
 
-      {loading && !error && notifications.length == "0" && (
+      {!loading && !error && notifications.length === 0 && (
         <Alert severity="info">Something message</Alert>
       )}
 
-      {loading && !error && notifications.length > 0 && (
+      {!loading && !error && notifications.length > 0 && (
         <Stack spacing={1.5}>
           {notifications.map((n) => (
-            <></>
+            <NotificationCard
+            key={n.ID}
+            notification={n}
+  />
           ))}
         </Stack>
       )}
